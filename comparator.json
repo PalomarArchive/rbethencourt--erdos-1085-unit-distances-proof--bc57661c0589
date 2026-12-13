@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos1085.unitDistNum_le_five_mul_rpow",
+    "Erdos1085.f_two_le",
+    "Erdos1085.erdos_1085.variants.upper_d2"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

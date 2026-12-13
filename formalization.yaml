@@ -1,0 +1,148 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Formalization of Erdős Problem #1085 Planar Unit-Distance Upper Bound (Spencer–Szemerédi–Trotter O(n^{4/3})) in Lean 4"
+  description: >-
+    A complete, zero-topology Lean 4 formalization of the Spencer–Szemerédi–Trotter
+    (1984) planar unit-distance upper bound f_2(n) = O(n^{4/3}), proving the
+    explicit universal bound unitDistNum s <= 5 * |s|^{4/3} and
+    Erdos1085.erdos_1085.variants.upper_d2 matching
+    FormalConjectures/ErdosProblems/1085.lean word-for-word. Uses a 6-line
+    Upper Unit-Semicircle Rhombus Pseudoline Lemma (proving any two distinct
+    upper unit semicircles intersect in at most one point, eliminating
+    multigraphs and adjacent crossings) paired with a zero-topology continuous
+    x-monotone sweep-line planar Euler theorem and exact finite-Finset
+    Crossing Number Inequality.
+  authors:
+    - "Ryan Bethencourt"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Ryan Bethencourt"
+
+classification:
+  arxiv: ["math.CO", "math.MG"]
+  msc2020: ["52C10", "05C10", "52C30"]
+
+sources:
+  - title: "Unit distances in the Euclidean plane"
+    authors:
+      - "Joel Spencer"
+      - "Endre Szemerédi"
+      - "William T. Trotter, Jr."
+    type: "article"
+    location: "Graph Theory and Combinatorics (Cambridge, 1983), Academic Press (1984), 293–303"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Formalizes the O(n^{4/3}) upper bound for planar unit distances via
+      Székely's crossing-number argument simplified by the Upper Unit-Semicircle
+      Rhombus Pseudoline Lemma and a zero-topology continuous x-monotone
+      sweep-line planar Euler proof.
+  - title: "Crossing numbers and hard Erdős problems in discrete geometry"
+    authors:
+      - "László A. Székely"
+    id: "https://doi.org/10.1017/S0963548397002976"
+    type: "article"
+    location: "Combinatorics, Probability and Computing 6 (1997), no. 3, 353–358"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      Adapts Székely's crossing-number proof of Spencer–Szemerédi–Trotter using
+      upper unit semicircles (pseudolines with at most one intersection per
+      distinct pair) so the drawing is a simple graph with purely 4-vertex
+      crossings.
+  - title: "Formal Conjectures: ErdosProblems/1085.lean"
+    contributors:
+      - name: "The Formal Conjectures Authors"
+        role: "formal-statement-author"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/9c07ad104a66d835e6318480010d5c17f940adec/FormalConjectures/ErdosProblems/1085.lean"
+    type: "formalization"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/9c07ad104a66d835e6318480010d5c17f940adec/FormalConjectures/ErdosProblems/1085.lean"
+    relationship: "other"
+    note: >-
+      Pinned upstream commit 9c07ad104a66d835e6318480010d5c17f940adec;
+      formalized statement Erdos1085.erdos_1085.variants.upper_d2 matching
+      Challenge.lean word-for-word.
+    license: "Apache-2.0"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/9c07ad104a66d835e6318480010d5c17f940adec/FormalConjectures/ErdosProblems/1085.lean"
+    relationship: "builds-on"
+    note: >-
+      Proves the previously unformalized Spencer–Szemerédi–Trotter planar
+      upper bound Erdos1085.erdos_1085.variants.upper_d2 in
+      google-deepmind/formal-conjectures at commit
+      9c07ad104a66d835e6318480010d5c17f940adec.
+
+status:
+  scope: >-
+    Proves unitDistNum_le_five_mul_rpow, f_two_le, and
+    Erdos1085.erdos_1085.variants.upper_d2 (f_2(n) = O(n^{4/3})) with zero
+    sorry, zero native_decide, no topology axioms, and standard Lean axioms
+    [propext, Classical.choice, Quot.sound] only. The main open unit-distance
+    conjecture in R^2 remains open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Antigravity agent)"]
+      framework: "Open Recursion Lean (Gen 14) + Lean 4"
+      tool_setup: >-
+        Human-directed Open Recursive Self-Improvement (Open RSI) and Lean 4
+        formalization pipeline running locally on Apple Silicon (M5 Max):
+        Lean 4.35.0-rc2 formalization, static Palomar layout/metadata checks,
+        local lake build and #print axioms audit, and comparator.json configured
+        for Palomar CI Comparator verification (Lean 4 kernel, con-ron, and
+        NanoDa).
+      cost:
+        wall_time: "~14 minutes"
+        spend_usd: "not tracked"
+        hardware: "local machine (Apple M5 Max MacBook, 48 GB unified memory)"
+      prompting_notes: >-
+        Interactive human-AI research workflow directed by Ryan Bethencourt;
+        Upper Unit-Semicircle Rhombus Pseudoline Lemma paired with continuous
+        x-monotone sweep-line planar Euler and finite binomial Crossing Number.
+  spend_usd: "not tracked"
+  notes: >-
+    Formalized in Lean 4.35.0-rc2 and verified locally via lake build and
+    #print axioms (standard axioms only), with comparator.json configured for
+    Palomar CI Comparator verification (Lean 4 kernel, con-ron, and NanoDa).
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Ryan Bethencourt"
+  notes: >-
+    Statement definitions in Challenge.lean and Erdos1085/Defs.lean were audited
+    word-for-word against google-deepmind/formal-conjectures at pinned commit
+    9c07ad104a66d835e6318480010d5c17f940adec (ErdosProblems/1085.lean). Zero
+    sorry, zero native_decide, and #print axioms confirms only [propext,
+    Classical.choice, Quot.sound].
+
+alignment:
+  namespace: "Erdos1085"
+  statements:
+    - source: "Spencer–Szemerédi–Trotter (1984), explicit bound u(P) <= 5 |P|^{4/3}"
+      lean: "Erdos1085.unitDistNum_le_five_mul_rpow"
+      module: "Solution"
+      status: "proved"
+    - source: "Spencer–Szemerédi–Trotter (1984), explicit f_2(n) <= 5 n^{4/3}"
+      lean: "Erdos1085.f_two_le"
+      module: "Solution"
+      status: "proved"
+    - source: "Spencer–Szemerédi–Trotter (1984), f_2(n) = O(n^{4/3})"
+      lean: "Erdos1085.erdos_1085.variants.upper_d2"
+      module: "Solution"
+      status: "proved"
+
+acknowledgements: >-
+  Mathlib4 community, Lean FRO, Google DeepMind Formal Conjectures team,
+  Joel Spencer, Endre Szemerédi, William T. Trotter, László A. Székely,
+  Paul Erdős, and the Open Recursion / Open RSI open-source ecosystem.
